@@ -1,0 +1,29 @@
+Muistiinpanot:
+
+CH / 2
+
+use std::io // tällä haetaan rustissa kirjasto "io: input output"
+
+rustissa muuttujat on "immutable" eli ne ei muutu esim let banana = 5 on aina viisi. Jos muuttujaa -
+halutaan että se on "mutable" eli voi muuttua niin lisätään "mut" eteen.
+
+& tarkoittaa "reference" ne ovat myös immutable mutta jos lisää mut niin niistä tulee mutable.
+
+    io::stdin() // calls the input output "stdin" function
+        .read_line(&mut guess) - read_line lisää mitä ikinä käyttäjä lisää terminaaliin.
+        .expect("Failed to read line"); - Virhe-händläys koodi
+
+let guess: u32 = guess.trim().parse().expect("Please type a number!"); -- Tätä käytetään kun halutaan -
+muuttujan arvoa toiseksi arvoksi. u32 = unassigned 32-bit number.
+
+let guess: u32 = match guess.trim().parse() {
+    Ok(num) => num,
+    Err(_) => continue,
+};
+
+Tällä voidaan tehdä virheen hkaemista. Jos tekstiä ei pystytä muuntamaan niin se jatkaa koska Err(_) -> _ -
+että errori skipataan ja jatketaan. Num voi olla mikä tahansa ja se pitää numeron sisällä.
+
+CH / 3
+
+
