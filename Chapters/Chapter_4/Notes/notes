@@ -1,0 +1,26 @@
+What is ownership?
+
+= It is an disclipine used to ensure Rust programs safety. Mainly ownership is in Rust the disclipine of using memory safely.
+
+With Rust when it comes to safety, the main reason for the programming language is to ensure programs never have undefined behaviour! With undefined behaviour means basically a behaviour that the language doesn't have an answer to.
+
+In rust memory management, it basically works by freeing stacks of functions. So the function stays but it's contents are removed or more of reset after its runtime. So frames in the stack are associated with a specific function.
+and are deallocated when the function returns. Data on the heap can live indefinitely.
+
+Rust uses pointers that transfer data without copying it, a pointer is a value that describes a location in memory. You can make a pointer is to allocate memory to a heap. The heap is a seperate region of memory where data
+can live indefinitely. Rust has a construct called "Box" for putting data on the heap, so; let a = Box::new([0; 1_000_000])
+
+Using the box to create a heap and place data on it, is good when you have a really large number of data, as the stack has limited amount of space.
+
+Won't have to worry about manual memory management, as Rust does not allow it, as it can cause bugs caused by human stupidity.
+
+Box deallocation principle; if a variable owns a box, when Rust deallocates the variables frame, then Rust deallocates the box's heap memory. String:: -statements automatically create heaps.
+
+You can avoid moving data by suing .clone() method. So if you try to use a earlier deallocated variable you can copy it to store it without causing undefined behaviour.
+
+Summary:
+
+- All heap data must be owned by exactly one variable
+- Rust deallocates heap data once its owner goes out of scope
+- Ownership can be transferred by moves, which happen on assigments and function calls
+- Heap data can only be accessed trough its current owner, not previous owner.
