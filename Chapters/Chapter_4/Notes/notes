@@ -24,3 +24,47 @@ Summary:
 - Rust deallocates heap data once its owner goes out of scope
 - Ownership can be transferred by moves, which happen on assigments and function calls
 - Heap data can only be accessed trough its current owner, not previous owner.
+
+References and Borrowing
+
+You could write a program like this that can make you use a string more than once;
+
+fn main() {
+	let m1 = String::from("Hello");
+	let m2 = String::from("world");
+
+	let (m1_again, m2_again) = greet(m1, m2);
+	let s = format!("{} {}", m1_again, m2_again);
+}
+
+fn greet(g1: String, g2: String) -> (String, String) {
+	println!("{} {}", g1, g2)
+	(g1, g2)
+}
+
+But the program can be made also with borrowing, where the & is a reference.
+
+fn main() {
+    let m1 = String::from("Hello");
+    let m2 = String::from("world");
+    greet(&m1, &m2); //
+    let s = format!("{} {}", m1, m2);
+}
+
+fn greet(g1: &String, g2: &String) { // note the ampersands
+    println!("{} {}!", g1, g2);
+}
+
+You can point directly at the heap with let r2: &i32 = &*x;
+
+The * here = *x deferences the box and access the integer. & borrows the integer not transfering ownership. Box owns the data and provides a pointer to it.
+
+Rust has two ways of deferencing, called Explicit and Implicit.
+
+In explicit you usually manually use the & borrow and * deference. But in Implicit Rust handles it automatically if you use method-call syntax, such as variable_name.abs();
+
+Rust has Pointer Safety Principle; data should never be aliased and mutated at the same time. So I cannot reference an alias I can only reference the original owner!
+
+Fixing Ownership errors
+
+You can clone a functions parameter if you want to be able to write with it.
