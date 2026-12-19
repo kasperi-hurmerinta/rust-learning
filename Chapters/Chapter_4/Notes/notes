@@ -68,3 +68,15 @@ Rust has Pointer Safety Principle; data should never be aliased and mutated at t
 Fixing Ownership errors
 
 You can clone a functions parameter if you want to be able to write with it.
+
+Slice types
+
+Rust has a string slice which is a reference to a part of a String.
+
+Slices are created by specifying [starting_index..ending_index] so specifying a range. When creating slices the original owner loses also permissions and the slice gets the ownership.
+
+The difference between String and &str is that String owns the actual string but &str only borrows that part of the string. Using &str in functions is good when you need to borrow or read strings, String when you want
+to own the string, store or modify the text.
+
+Ownership recap
+
