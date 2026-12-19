@@ -2,7 +2,7 @@ use std::io;
 
 fn main() {
     println!("Hello, world!");
-    bank_loop(1000, 1000);
+    bank_loop(1000.0, 1000.0);
 
 }
 
@@ -12,7 +12,7 @@ enum BankSystem {
     Quit,
 }
 
-fn bank_loop(starting_cash: u64, starting_bank: u64) {
+fn bank_loop(starting_cash: f64, starting_bank: f64) {
     let mut available_cash = starting_cash;
     let mut available_bank = starting_bank;
     
@@ -36,7 +36,7 @@ fn bank_loop(starting_cash: u64, starting_bank: u64) {
         };    
 
         match action {
-            BankSystem::Deposit => deposit(&mut available_bank),
+            BankSystem::Deposit => deposit(&mut available_bank, &mut available_cash),
             BankSystem::Withdraw => withdraw(&mut available_bank),
             BankSystem::Quit => {
                 println!("Thank you for attending our bank!");
@@ -49,7 +49,7 @@ fn bank_loop(starting_cash: u64, starting_bank: u64) {
     
 }
 
-fn deposit(available_bank: &mut u64) {
+fn deposit(available_bank: &mut f64, available_cash: &mut f64) {
      println!("How much would you like to deposit?");    
 
      loop {
@@ -58,21 +58,19 @@ fn deposit(available_bank: &mut u64) {
 
          io::stdin().read_line(&mut how_much_deposit).expect("Something went wrong!");
 
-         let how_much_deposit: u64 = how_much_deposit.trim().parse().expect("You must type an number!");
+         let how_much_deposit: f64 = how_much_deposit.trim().parse().expect("You must type an number!");
 
          *available_bank += how_much_deposit;
+         *available_cash -= how_much_deposit;
 
          print_bank_balance(available_bank);
 
-
          return
      }
-     
-     print_bank_balance(available_bank)
 
 }
 
-fn withdraw(available_bank: &mut u64) {
+fn withdraw(available_bank: &mut f64) {
     println!("How much would you like to withdraw?");
 
     loop {
@@ -81,7 +79,7 @@ fn withdraw(available_bank: &mut u64) {
 
         io::stdin().read_line(&mut how_much_withdraw).expect("Something went wrong!");
 
-        let how_much_withdraw: u64 = how_much_withdraw.trim().parse().expect("You must type an number!");
+        let how_much_withdraw: f64 = how_much_withdraw.trim().parse().expect("You must type an number!");
 
         print_bank_balance(available_bank);
 
@@ -93,7 +91,7 @@ fn withdraw(available_bank: &mut u64) {
 
 }
 
-fn print_bank_balance(available_bank: &u64) {
+fn print_bank_balance(available_bank: &f64) {
     println!("You currently have {} in the bank", &available_bank);
 
 }
