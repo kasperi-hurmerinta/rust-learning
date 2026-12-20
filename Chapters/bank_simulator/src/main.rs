@@ -35,10 +35,11 @@ fn bank_loop(starting_cash: f64, starting_bank: f64) {
         let mut email = String::new();
         io::stdin().read_line(&mut email).expect("Something went wrong!");
 
-        let new_account = Account::create_account(username, email);
+        let mut new_account = Account::create_account(username, email);
 
-        println!("Username: {} - Email: {} - Active?: {} - Sign-in-count:  {}", new_account.username, new_account.email, new_account.active, new_account.sign_in_count);
-
+        new_account.increment_sign_in();
+        new_account.print_details();
+       
         println!("Welcome to the bank! Please enter (D) for deposit and (W) for withdraw. Type (Q) to exit.");
 
         let mut deposit_or_withdraw = String::new();
@@ -76,8 +77,16 @@ impl Account {
             active: true,
             username: username,
             email: email,
-            sign_in_count: 1,
+            sign_in_count: 0,
         }
+    }
+
+    fn print_details(&self) {
+        println!("Username: {} - Email: {} - Active?: {} - Sign-in-count: {}", self.username, self.email, self.active, self.sign_in_count);
+    }
+
+    fn increment_sign_in(&mut self) {
+        self.sign_in_count += 1;
     }
 }
 
