@@ -1,0 +1,9 @@
+Structs
+
+Structs are named like nums before a keyword so struct name {}.
+
+If we want to print output information and it needs to be formatted but we need it for debugging we can use #[derive(Debug)]
+
+Example if we want to see Struct information: println!("struct contains {struct:?}"); dbg!() is also an alternative debugging message.
+
+You can use impl (implementation block) for structs and enums, and it is reccomended for better readability so you dont have to go and look for functions that do structs or enums.

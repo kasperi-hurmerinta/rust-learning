@@ -12,18 +12,39 @@ enum BankSystem {
     Quit,
 }
 
+struct Account {
+    active: bool,
+    username: String,
+    email: String,
+    sign_in_count: u64,
+}
+
 fn bank_loop(starting_cash: f64, starting_bank: f64) {
     let mut available_cash = starting_cash;
     let mut available_bank = starting_bank;
     
     loop {
 
+        println!("Welcome to the bank, it seems this is your first time. Let's create an user!");
+        println!("Please enter an username;");
+
+        let mut username = String::new();
+        io::stdin().read_line(&mut username).expect("Something went wrong!");
+
+        println!("Please enter an email address;");
+        let mut email = String::new();
+        io::stdin().read_line(&mut email).expect("Something went wrong!");
+
+        let new_account = Account::create_account(username, email);
+
+        println!("Username: {} - Email: {} - Active?: {} - Sign-in-count:  {}", new_account.username, new_account.email, new_account.active, new_account.sign_in_count);
+
         println!("Welcome to the bank! Please enter (D) for deposit and (W) for withdraw. Type (Q) to exit.");
 
         let mut deposit_or_withdraw = String::new();
 
         io::stdin().read_line(&mut deposit_or_withdraw).expect("Something went wrong!");
-
+        
         let deposit_or_withdraw: &str = deposit_or_withdraw
             .trim();
 
@@ -47,6 +68,17 @@ fn bank_loop(starting_cash: f64, starting_bank: f64) {
 
     }
     
+}
+
+impl Account {
+    fn create_account(username: String, email: String, ) -> Account {
+        Account {
+            active: true,
+            username: username,
+            email: email,
+            sign_in_count: 1,
+        }
+    }
 }
 
 fn deposit(available_bank: &mut f64, available_cash: &mut f64) {

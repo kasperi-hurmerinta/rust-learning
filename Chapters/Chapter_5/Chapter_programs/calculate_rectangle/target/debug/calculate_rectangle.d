@@ -1,0 +1,1 @@
+C:\Users\Kaspe\projects\Chapters\Chapter_5\Chapter_programs\calculate_rectangle\target\debug\calculate_rectangle.exe: C:\Users\Kaspe\projects\Chapters\Chapter_5\Chapter_programs\calculate_rectangle\src\main.rs
