@@ -4,19 +4,19 @@ struct Character {
     level: u64,
     gold: u64,
     alive: bool,
-    inventory: Vec<String>
+    inventory: Vec<GameItems>
 }
 
-enum gameState {
-    mainMenu,
-    gameStart,
-    gamePlaying,
-    gameOver,
+enum GameState {
+    MainMenu,
+    GameStart,
+    GamePlaying,
+    GameOver,
 }
 
-enum gameItems {
-    hp_Potion, // Health potion.
-    ar_Potion, // Armor potion.
+enum GameItems {
+    HpPotion, // Health potion.
+    ArPotion, // Armor potion.
 }
 
 fn main() {
@@ -31,7 +31,7 @@ impl Character {
             level: 0,
             gold: 0,
             alive: true,
-            inventory: Vec::new()
+            inventory: vec![]
         }
     }
 }
