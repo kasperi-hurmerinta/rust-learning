@@ -1,0 +1,23 @@
+Defining an Enum
+
+The standard library consists of an option enum, if you have a scenario in which a value could be something or nothing (null)
+
+enum Option<T> {
+	None,
+	Some<T>,
+}
+
+for example these are scenarios;
+
+let some_number = Some(5),
+let some_char = Some('e')
+
+let absent_number: Option<i32> = None;
+
+I need to remember that this null, would be used when something might be empty like an database search might not find that person, like in a functions return type.
+
+Match
+
+I've already used match, but it's a superior alternative to if - else statements when the list is long, and it goes trough every scenario.
+
+If you want to use a match but you only want it to run if the option is Some you can use the if let statement.
