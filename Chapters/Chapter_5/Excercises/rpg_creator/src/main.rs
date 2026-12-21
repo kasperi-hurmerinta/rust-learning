@@ -23,6 +23,10 @@ fn main() {
     println!("Hello, world!");
 }
 
+fn game_loop() {
+    
+}
+
 impl Character {
     fn new(name: String) -> Character {
         Character {
@@ -34,4 +38,11 @@ impl Character {
             inventory: vec![]
         }
     }
+    fn add_item(&mut self, item_name: GameItems) {
+        self.inventory.push(item_name);
+    }
+    fn remove_item(&mut self, item_name: GameItems) {
+        self.inventory.remove(item_name); // En vielä ole keksinyt logiikkaa esineen poistamiselle?
+    }
+
 }
