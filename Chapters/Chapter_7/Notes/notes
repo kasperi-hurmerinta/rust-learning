@@ -1,0 +1,17 @@
+Rust has an Module system;
+
+Packages: Cargo feature that lets you build, test and share crates. ->
+
+
+Crates: Tree of modules that produce a library or an executable. ->
+
+
+Modules and use: Let you control the organisation, scope and privacy of paths. ->
+
+
+Paths: Way of naming an item, such as a struct, enum or item.->
+
+You can call absolute path or relative path. The difference is absolute path starts with crate::
+
+Adding pub next to a function makes the function public, but also the parent methods must be public for the child to be public. In structures we need to define every line as public not just the start.
+But in enums declaring pub at the start makes every line public
