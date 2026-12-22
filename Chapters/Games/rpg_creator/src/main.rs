@@ -1,3 +1,5 @@
+use std::io;
+
 struct Character {
     name: String,
     health: u64,
@@ -27,8 +29,18 @@ fn game_loop() {
     
 }
 
+fn create_player() -> Character {
+    println!("Character creation... Enter name");
+    
+    let name = String::new();
+    
+    let mut current_player = Character::new_character(name);
+
+    current_player
+}
+
 impl Character {
-    fn new(name: String) -> Character {
+    fn new_character(name: String) -> Character {
         Character {
             name: name,
             health: 100,
@@ -42,7 +54,11 @@ impl Character {
         self.inventory.push(item_name);
     }
     fn remove_item(&mut self, item_name: GameItems) {
-        self.inventory.remove(item_name); // En vielä ole keksinyt logiikkaa esineen poistamiselle?
+        // self.inventory.remove(item_name);
+        return;
+    }
+    fn add_lvl(&mut self) {
+        self.level += 1
     }
 
 }
