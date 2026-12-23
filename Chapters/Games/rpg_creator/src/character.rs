@@ -12,7 +12,7 @@ pub mod character_creation {
       pub  level: i32,
       pub  gold: i32,
       pub  alive: bool,
-      pub location: i32,
+      pub  location: i32,
       pub  inventory: Vec<GameItems>
     }
 
@@ -32,7 +32,6 @@ pub mod character_creation {
             self.inventory.push(item_name);
         }
         pub fn remove_item(&mut self, item_name: GameItems) {
-            // self.inventory.remove(item_name);
             return;
         }
         pub fn add_lvl(&mut self) {
