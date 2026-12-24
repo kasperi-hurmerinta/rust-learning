@@ -2,6 +2,7 @@ pub mod character_creation {
 
     #[derive(Debug)]
     pub enum GameItems {
+        Sword, // Sword.
         HpPotion, // Health potion.
         ArPotion, // Armor potion.
     }
@@ -25,7 +26,7 @@ pub mod character_creation {
                 gold: 0,
                 alive: true,
                 location: 0,
-                inventory: vec![]
+                inventory: vec![GameItems::Sword, GameItems::HpPotion, GameItems::ArPotion] // Fixed itemlist for now.
             }
         }
         pub fn add_item(&mut self, item_name: GameItems) {

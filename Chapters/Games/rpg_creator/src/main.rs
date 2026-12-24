@@ -1,7 +1,9 @@
 mod character;
+mod commands;
 
 use std::io;
 use crate::character::character_creation::*;
+use crate::commands::game_commands::*;
 
 enum GameState {
     MainMenu,
