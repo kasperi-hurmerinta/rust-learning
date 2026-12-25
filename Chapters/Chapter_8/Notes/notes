@@ -1,0 +1,13 @@
+Iterators contain a pointer to data within a vector.
+
+Strings
+
+Rust has only one string type and it's the str slice. String -type can be mutated, to be larger or smaller.
+
+String::from and to_string() are the same.
+
+Push_str is a string slice so it doesn't take ownership of the string.
+
+HashMaps are pythons dictionaries and can be called like this;
+
+use std::collections::HashMap;

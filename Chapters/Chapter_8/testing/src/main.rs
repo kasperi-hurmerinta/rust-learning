@@ -1,23 +1,13 @@
+use std::collections::HashMap;
+
 fn main() {
-    let mut x: Vec<i32> = Vec::new();
+    let mut scores = HashMap::new();
 
-    x.push(1);
-    x.push(2);
-    x.push(3);
-    x.push(4);
+    scores.insert(String::from("Blue"), 10);
+    scores.insert(String::from("Green"), 10);
 
-    let check_third_index = &x[3];
-    // println!("The third index is {}", check_third_index);
+    let team_name = String::from("Blue");
 
-    let check_third_index: Option<&i32> = x.get(3);
-
-    match check_third_index {
-        Some(check_third_index) => println!("The third index is {}", check_third_index),
-        None => println!("There is no third index."),
-    }
-
-    for i in &mut x {
-        *i += 50;
-        println!("{}", i)
-    }
+    println!("{scores:?}");
+    
 }
