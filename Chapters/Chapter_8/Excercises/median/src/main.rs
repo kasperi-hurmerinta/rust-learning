@@ -5,16 +5,16 @@ fn main() {
     let list_test_1 = vec![10,2,45,32,14,38,17,22,93];
     let list_test_2 = vec![44, 44, 44, 100, 200, 300];
 
-    println!("The current median is: {:?}", median(&list_test_1));
-    mode(&list_test_2)
+    median(&list_test_1);
+    mode(&list_test_2);
    }
 
-fn median(list: &Vec<i32>) -> i32 {
+fn median(list: &Vec<i32>) {
     let mut clone_list = list.clone();
 
     let (_, median, _) = clone_list.select_nth_unstable(&list.len() / 2);
 
-    *median
+    println!("The current median is: {}", median)
 
 }
 
